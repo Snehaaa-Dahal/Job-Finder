@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useJobs } from '../hooks/useJobs.js'
+import { useFavorites } from '../hooks/useFavorites.js'
 import SearchBar from '../components/SearchBar.jsx'
 import FilterBar from '../components/FilterBar.jsx'
 import JobCard from '../components/JobCard.jsx'
@@ -11,6 +12,7 @@ function Jobs() {
   const [category, setCategory] = useState('')
 
   const { jobs, loading, error } = useJobs({ search, category })
+  const { toggleFavorite, isFavorite } = useFavorites()
 
   return (
     <div>
@@ -22,7 +24,12 @@ function Jobs() {
       {error && <ErrorMessage message={error} />}
       {!loading && !error && jobs.length === 0 && <p>No jobs found.</p>}
       {!loading && !error && jobs.map((job) => (
-        <JobCard key={job.id} job={job} />
+        <JobCard
+          key={job.id}
+          job={job}
+          isFavorite={isFavorite(job.id)}
+          onToggleFavorite={toggleFavorite}
+        />
       ))}
     </div>
   )
