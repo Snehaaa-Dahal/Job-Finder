@@ -16,9 +16,12 @@ function Jobs() {
 
   return (
     <div>
-      <h1>Job Listings</h1>
-      <SearchBar onSearch={setSearch} />
-      <FilterBar category={category} onCategoryChange={setCategory} />
+      <div className="hero">
+        <h1>Find Your Dream Remote Job</h1>
+        <p className="hero-subtitle">Search thousands of remote listings, updated daily</p>
+        <SearchBar onSearch={setSearch} />
+        <FilterBar category={category} onCategoryChange={setCategory} />
+      </div>
 
       {loading && <Loading />}
       {error && <ErrorMessage message={error} />}

@@ -29,8 +29,7 @@ function JobDetails() {
       <p>{job.candidate_required_location}</p>
       <p>{job.job_type} {job.salary && `— ${job.salary}`}</p>
 
-      <div dangerouslySetInnerHTML={{ __html: job.description }} />
-
+<div className="job-description" dangerouslySetInnerHTML={{ __html: job.description }} />
       <p>
         <a href={job.url} target="_blank" rel="noopener noreferrer">
           Apply on Remotive
